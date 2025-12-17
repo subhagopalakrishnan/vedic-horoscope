@@ -1,4 +1,9 @@
-// Tamil and English translations for the Horoscope application
+/**
+ * Tamil and English translations for the Horoscope application
+ * 
+ * @author Subha Gopalakrishnan
+ * @license MIT
+ */
 
 const translations = {
     ta: {

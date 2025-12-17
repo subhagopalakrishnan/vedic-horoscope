@@ -1,6 +1,9 @@
 /**
  * Vimshottari Dasa Calculator
  * Calculates Mahadasa, Antardasa (Bhukti), and Pratyantardasa periods
+ * 
+ * @author Subha Gopalakrishnan
+ * @license MIT
  */
 
 const DasaCalc = {

@@ -2,6 +2,9 @@
  * Vedic Astrology Calculations
  * Calculates planetary positions using astronomical algorithms
  * Uses Lahiri Ayanamsa for sidereal calculations
+ * 
+ * @author Subha Gopalakrishnan
+ * @license MIT
  */
 
 const AstroCalc = {

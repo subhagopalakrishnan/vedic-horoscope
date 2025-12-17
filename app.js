@@ -1,6 +1,9 @@
 /**
  * Main Application - Vedic Horoscope Generator
  * Handles UI, chart rendering, and user interactions
+ * 
+ * @author Subha Gopalakrishnan
+ * @license MIT
  */
 
 // Global state

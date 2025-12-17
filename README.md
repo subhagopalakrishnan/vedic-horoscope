@@ -108,5 +108,7 @@ MIT License - feel free to use this project for personal or commercial purposes.
 
 ---
 
+**Author:** Subha Gopalakrishnan
+
 Made with ❤️ for the Vedic astrology community
 
