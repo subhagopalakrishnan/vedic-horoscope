@@ -1,0 +1,834 @@
+/* ===== CSS Variables ===== */
+:root {
+    --color-saffron: #FF6F00;
+    --color-saffron-dark: #E65100;
+    --color-gold: #FFB300;
+    --color-gold-light: #FFD54F;
+    --color-burgundy: #6D1B2C;
+    --color-burgundy-dark: #4A0E1C;
+    --color-cream: #FFF8E7;
+    --color-cream-dark: #F5E6C8;
+    --color-forest: #1B4332;
+    --color-teal: #006D5B;
+    
+    --bg-primary: #0D0D0D;
+    --bg-secondary: #1A1A1A;
+    --bg-card: #252525;
+    --bg-card-hover: #2D2D2D;
+    
+    --text-primary: #F5E6C8;
+    --text-secondary: #B8A88A;
+    --text-muted: #7A7062;
+    
+    --border-color: #3D3D3D;
+    --border-gold: rgba(255, 179, 0, 0.3);
+    
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-tamil: 'Noto Sans Tamil', sans-serif;
+    
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.4);
+    --shadow-glow: 0 0 30px rgba(255, 111, 0, 0.15);
+    
+    --chart-size: min(380px, 90vw);
+}
+
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-display);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Sacred geometric pattern background */
+.sacred-pattern {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.03;
+    background-image: 
+        radial-gradient(circle at 25% 25%, var(--color-gold) 1px, transparent 1px),
+        radial-gradient(circle at 75% 75%, var(--color-saffron) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse at top, rgba(109, 27, 44, 0.2) 0%, transparent 60%),
+        radial-gradient(ellipse at bottom right, rgba(255, 111, 0, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ===== Typography ===== */
+h1, h2, h3 {
+    font-family: var(--font-tamil);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+h1 { font-size: clamp(1.5rem, 4vw, 2rem); }
+h2 { font-size: clamp(1.25rem, 3vw, 1.5rem); }
+h3 { font-size: 1.125rem; }
+
+/* ===== Header ===== */
+.header {
+    background: linear-gradient(180deg, var(--bg-secondary) 0%, transparent 100%);
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border-gold);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.om {
+    font-size: 2.5rem;
+    color: var(--color-saffron);
+    text-shadow: 0 0 20px rgba(255, 111, 0, 0.5);
+    animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.logo h1 {
+    color: var(--color-gold);
+    letter-spacing: 0.05em;
+}
+
+/* Language Toggle */
+.language-toggle {
+    display: flex;
+    gap: 0.5rem;
+    background: var(--bg-card);
+    padding: 0.25rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.lang-btn {
+    font-family: var(--font-tamil);
+    font-size: 0.875rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.lang-btn:hover {
+    color: var(--text-primary);
+}
+
+.lang-btn.active {
+    background: var(--color-saffron);
+    color: var(--bg-primary);
+    font-weight: 600;
+}
+
+/* ===== Main Container ===== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+/* ===== Cards ===== */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-saffron), var(--color-gold), var(--color-saffron));
+}
+
+.card-title {
+    color: var(--color-gold);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-gold);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.card-title::before {
+    content: '❖';
+    color: var(--color-saffron);
+    font-size: 0.875rem;
+}
+
+/* ===== Input Form ===== */
+.input-card {
+    max-width: 800px;
+    margin: 0 auto 2rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-family: var(--font-tamil);
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    padding: 0.875rem 1rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--color-saffron);
+    box-shadow: 0 0 0 3px rgba(255, 111, 0, 0.1);
+}
+
+.form-group input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Suggestions dropdown */
+.suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 10;
+    display: none;
+}
+
+.suggestions.active {
+    display: block;
+}
+
+.suggestion-item {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.suggestion-item:hover {
+    background: var(--bg-card-hover);
+}
+
+/* Primary Button */
+.btn-primary {
+    font-family: var(--font-tamil);
+    font-size: 1.125rem;
+    font-weight: 600;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, var(--color-saffron) 0%, var(--color-saffron-dark) 100%);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 0 auto;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 111, 0, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(255, 111, 0, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-icon {
+    font-size: 1.25rem;
+    transition: transform 0.3s ease;
+}
+
+.btn-primary:hover .btn-icon {
+    transform: translateX(5px);
+}
+
+/* ===== Results Section ===== */
+.results {
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Info Grid */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.info-item {
+    background: var(--bg-secondary);
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 3px solid var(--color-saffron);
+}
+
+.info-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.25rem;
+}
+
+.info-value {
+    font-family: var(--font-tamil);
+    font-size: 1.125rem;
+    color: var(--color-gold);
+    font-weight: 600;
+}
+
+/* ===== Charts Container ===== */
+.charts-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+}
+
+@media (max-width: 480px) {
+    .charts-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.chart-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.chart-subtitle {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-top: -1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ===== South Indian Chart ===== */
+.south-indian-chart {
+    width: var(--chart-size);
+    height: var(--chart-size);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    border: 2px solid var(--color-gold);
+    background: var(--bg-secondary);
+    position: relative;
+}
+
+.chart-cell {
+    border: 1px solid var(--border-gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0.5rem;
+    position: relative;
+    font-size: clamp(0.65rem, 1.5vw, 0.8rem);
+    transition: background 0.3s ease;
+}
+
+.chart-cell:hover {
+    background: rgba(255, 179, 0, 0.05);
+}
+
+/* Center cells (2x2 in middle - houses 5,6,11,12 don't exist in South Indian) */
+.chart-cell.center {
+    background: var(--bg-card);
+    border: none;
+}
+
+.chart-center-content {
+    grid-column: 2 / 4;
+    grid-row: 2 / 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-card);
+    border: 2px solid var(--color-gold);
+    padding: 1rem;
+}
+
+.chart-center-title {
+    font-family: var(--font-tamil);
+    font-size: 0.875rem;
+    color: var(--color-gold);
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.chart-center-rasi {
+    font-family: var(--font-tamil);
+    font-size: 1.25rem;
+    color: var(--color-saffron);
+    font-weight: 600;
+}
+
+/* Rasi name in cell */
+.rasi-name {
+    font-family: var(--font-tamil);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    position: absolute;
+    top: 2px;
+    right: 4px;
+}
+
+/* Planets in cell */
+.planet-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    justify-content: center;
+    margin-top: 0.75rem;
+}
+
+.planet-badge {
+    font-family: var(--font-tamil);
+    font-size: clamp(0.6rem, 1.2vw, 0.75rem);
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+/* Planet colors */
+.planet-sun { background: #FFA726; color: #000; }
+.planet-moon { background: #E0E0E0; color: #000; }
+.planet-mars { background: #EF5350; color: #fff; }
+.planet-mercury { background: #66BB6A; color: #000; }
+.planet-jupiter { background: #FFD54F; color: #000; }
+.planet-venus { background: #EC407A; color: #fff; }
+.planet-saturn { background: #5C6BC0; color: #fff; }
+.planet-rahu { background: #78909C; color: #fff; }
+.planet-ketu { background: #8D6E63; color: #fff; }
+.planet-asc { background: var(--color-saffron); color: #fff; }
+
+/* Reference Rasi highlight */
+.chart-cell.reference-rasi {
+    background: rgba(255, 111, 0, 0.1);
+    border: 2px solid var(--color-saffron) !important;
+}
+
+/* ===== Planet Table ===== */
+.planet-table {
+    overflow-x: auto;
+}
+
+.planet-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-tamil);
+}
+
+.planet-table th,
+.planet-table td {
+    padding: 0.875rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.planet-table th {
+    background: var(--bg-secondary);
+    color: var(--color-gold);
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.planet-table tr:hover td {
+    background: rgba(255, 179, 0, 0.05);
+}
+
+.planet-table .planet-name {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.planet-table .planet-symbol {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* ===== Dasa Section ===== */
+.dasa-card {
+    background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+}
+
+.current-dasa {
+    background: linear-gradient(135deg, rgba(255, 111, 0, 0.1) 0%, rgba(255, 179, 0, 0.05) 100%);
+    border: 1px solid var(--color-saffron);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.current-dasa h3 {
+    color: var(--color-gold);
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.current-dasa-display {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+}
+
+.dasa-level {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.dasa-level-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.dasa-level-value {
+    font-family: var(--font-tamil);
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    background: var(--bg-secondary);
+}
+
+.dasa-arrow {
+    color: var(--color-saffron);
+    font-size: 1.5rem;
+}
+
+.dasa-dates {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-top: 1rem;
+}
+
+/* Dasa Timeline */
+.dasa-list-title {
+    color: var(--color-gold);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed var(--border-gold);
+}
+
+.dasa-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.dasa-period {
+    display: grid;
+    grid-template-columns: 120px 1fr 150px;
+    align-items: center;
+    padding: 1rem;
+    border-left: 3px solid var(--border-color);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.dasa-period::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--border-color);
+    border: 2px solid var(--bg-card);
+}
+
+.dasa-period:hover {
+    background: rgba(255, 179, 0, 0.03);
+}
+
+.dasa-period.current {
+    border-left-color: var(--color-saffron);
+    background: rgba(255, 111, 0, 0.05);
+}
+
+.dasa-period.current::before {
+    background: var(--color-saffron);
+    box-shadow: 0 0 10px var(--color-saffron);
+}
+
+.dasa-period.past {
+    opacity: 0.6;
+}
+
+.dasa-planet-name {
+    font-family: var(--font-tamil);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.dasa-bar-container {
+    height: 8px;
+    background: var(--bg-secondary);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0 1rem;
+}
+
+.dasa-bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.dasa-dates-range {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-align: right;
+}
+
+/* Bukti expansion */
+.dasa-period.expandable {
+    cursor: pointer;
+}
+
+.dasa-period .expand-icon {
+    position: absolute;
+    right: 1rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    transition: transform 0.3s ease;
+}
+
+.dasa-period.expanded .expand-icon {
+    transform: rotate(180deg);
+}
+
+.bukti-list {
+    display: none;
+    padding-left: 2rem;
+    margin-top: 0.5rem;
+}
+
+.bukti-list.show {
+    display: block;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.bukti-item {
+    display: grid;
+    grid-template-columns: 100px 1fr 120px;
+    align-items: center;
+    padding: 0.5rem;
+    font-size: 0.85rem;
+    border-left: 2px solid var(--border-color);
+    margin-left: 1rem;
+}
+
+.bukti-item.current {
+    border-left-color: var(--color-gold);
+    background: rgba(255, 179, 0, 0.05);
+}
+
+/* ===== Footer ===== */
+.footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    border-top: 1px solid var(--border-color);
+    margin-top: 2rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .header-content {
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .dasa-period {
+        grid-template-columns: 80px 1fr;
+        gap: 0.5rem;
+    }
+    
+    .dasa-bar-container {
+        display: none;
+    }
+    
+    .dasa-dates-range {
+        grid-column: 1 / -1;
+        text-align: left;
+        padding-left: 0;
+    }
+    
+    .bukti-item {
+        grid-template-columns: 80px 1fr;
+    }
+}
+
+/* ===== Loading State ===== */
+.loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--color-saffron);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+

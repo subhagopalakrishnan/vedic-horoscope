@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ஜோதிடம் | Vedic Horoscope</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="sacred-pattern"></div>
+    
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="om">ॐ</span>
+                <h1 id="app-title">ஜாதக கணிப்பு</h1>
+            </div>
+            <div class="language-toggle">
+                <button id="lang-ta" class="lang-btn active" data-lang="ta">தமிழ்</button>
+                <button id="lang-en" class="lang-btn" data-lang="en">English</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Input Section -->
+        <section id="input-section" class="card input-card">
+            <h2 id="input-title" class="card-title">பிறப்பு விவரங்கள்</h2>
+            
+            <form id="birth-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="birth-date" id="label-date">பிறந்த தேதி</label>
+                        <input type="date" id="birth-date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="birth-time" id="label-time">பிறந்த நேரம்</label>
+                        <input type="time" id="birth-time" required>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="birth-place" id="label-place">பிறந்த இடம்</label>
+                        <input type="text" id="birth-place" placeholder="Chennai, India" required>
+                        <div id="place-suggestions" class="suggestions"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="latitude" id="label-lat">அட்சரேகை (Latitude)</label>
+                        <input type="number" id="latitude" step="0.0001" placeholder="13.0827">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="longitude" id="label-long">தீர்க்கரேகை (Longitude)</label>
+                        <input type="number" id="longitude" step="0.0001" placeholder="80.2707">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="timezone" id="label-tz">நேர மண்டலம் (Timezone)</label>
+                        <select id="timezone">
+                            <option value="5.5" selected>IST (UTC+5:30)</option>
+                            <option value="0">UTC</option>
+                            <option value="-5">EST (UTC-5)</option>
+                            <option value="-8">PST (UTC-8)</option>
+                            <option value="1">CET (UTC+1)</option>
+                            <option value="8">SGT (UTC+8)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" id="generate-btn" class="btn-primary">
+                    <span class="btn-text" id="btn-generate">ஜாதகம் உருவாக்கு</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="results hidden">
+            <!-- Basic Info -->
+            <div class="card info-card">
+                <h2 id="basic-info-title" class="card-title">அடிப்படை விவரங்கள்</h2>
+                <div id="basic-info" class="info-grid"></div>
+            </div>
+            
+            <!-- Charts Section -->
+            <div class="charts-container">
+                <!-- Rasi Chart -->
+                <div class="card chart-card">
+                    <h2 id="rasi-title" class="card-title">ராசி சக்கரம்</h2>
+                    <p class="chart-subtitle" id="rasi-subtitle">(சந்திரன் அடிப்படையில்)</p>
+                    <div id="rasi-chart" class="south-indian-chart"></div>
+                </div>
+                
+                <!-- Navamsa Chart -->
+                <div class="card chart-card">
+                    <h2 id="lagnam-title" class="card-title">லக்னம் சக்கரம்</h2>
+                    <p class="chart-subtitle" id="lagnam-subtitle">(உதய ராசி அடிப்படையில்)</p>
+                    <div id="lagnam-chart" class="south-indian-chart"></div>
+                </div>
+            </div>
+            
+            <!-- Planetary Positions -->
+            <div class="card">
+                <h2 id="planets-title" class="card-title">கிரக நிலைகள்</h2>
+                <div id="planet-table" class="planet-table"></div>
+            </div>
+            
+            <!-- Dasa Section -->
+            <div class="card dasa-card">
+                <h2 id="dasa-title" class="card-title">விம்சோத்தரி தசா</h2>
+                
+                <div class="current-dasa" id="current-dasa-section">
+                    <h3 id="current-dasa-title">தற்போதைய தசா</h3>
+                    <div id="current-dasa" class="current-dasa-display"></div>
+                </div>
+                
+                <h3 id="all-dasa-title" class="dasa-list-title">100 ஆண்டுகளுக்கான தசா காலம்</h3>
+                <div id="dasa-timeline" class="dasa-timeline"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p id="footer-text">ஜோதிடம் என்பது வழிகாட்டுதல் மட்டுமே | Astrology is for guidance only</p>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script src="astro-calc.js"></script>
+    <script src="dasa-calc.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
