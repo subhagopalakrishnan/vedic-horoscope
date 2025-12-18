@@ -32,7 +32,7 @@ A beautiful, responsive Vedic astrology application that generates traditional T
 
 ## 🚀 Live Demo
 
-Visit: [Your Vercel URL]
+🌐 **https://vedic-horoscope.vercel.app**
 
 ## 🛠️ Technology
 
